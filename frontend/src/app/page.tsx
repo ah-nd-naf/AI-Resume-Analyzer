@@ -183,21 +183,21 @@ export default function Home() {
       />
 
       {/* Sticky Header Nav */}
-      <header className="sticky top-4 z-30 max-w-6xl mx-auto w-[calc(100%-2rem)] mt-4 px-4 sm:px-6">
-        <div className="premium-glass rounded-2xl px-6 py-3 flex items-center justify-between shadow-[0_12px_40px_rgba(0,0,0,0.5)]">
-          <div className="flex items-center space-x-3">
-            <div className="bg-gradient-to-br from-purple-500 to-indigo-600 p-2.5 rounded-xl shadow-[0_0_15px_rgba(168,85,247,0.3)] border border-border">
+      <header className="sticky top-4 z-30 max-w-6xl mx-auto w-full mt-4 px-4 sm:px-6">
+        <div className="premium-glass rounded-2xl px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 shadow-[0_12px_40px_rgba(0,0,0,0.5)]">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div className="bg-gradient-to-br from-purple-500 to-indigo-600 p-2 sm:p-2.5 rounded-xl shadow-[0_0_15px_rgba(168,85,247,0.3)] border border-border shrink-0">
               <TrendingUp className="h-4.5 w-4.5 text-white" />
             </div>
-            <span className="font-bold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300">
+            <span className="font-bold text-base sm:text-lg tracking-tight truncate bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300">
               ATS Analyzer
             </span>
           </div>
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <ThemeToggle />
             <Show when="signed-out">
               <SignInButton mode="modal">
-                <button className="px-5 py-2 text-xs font-bold text-background bg-foreground rounded-xl hover:opacity-90 transition-all shadow-md cursor-pointer">
+                <button className="px-3.5 sm:px-5 py-2 text-xs font-bold text-background bg-foreground rounded-xl hover:opacity-90 transition-all shadow-md cursor-pointer whitespace-nowrap">
                   Sign In
                 </button>
               </SignInButton>
@@ -205,10 +205,12 @@ export default function Home() {
             <Show when="signed-in">
               <button
                 onClick={() => setShowHistory(true)}
-                className="flex items-center space-x-2 px-4 py-2 text-xs font-bold text-foreground premium-glass-secondary hover:premium-glass-hover rounded-xl transition-all cursor-pointer"
+                aria-label="History"
+                title="History"
+                className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 text-xs font-bold text-foreground premium-glass-secondary hover:premium-glass-hover rounded-xl transition-all cursor-pointer"
               >
-                <History className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-                <span>History</span>
+                <History className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0" />
+                <span className="hidden sm:inline">History</span>
               </button>
               <UserButton appearance={{ elements: { avatarBox: "w-8 h-8 ring-2 ring-purple-500/30 shadow-sm" } }} />
             </Show>
