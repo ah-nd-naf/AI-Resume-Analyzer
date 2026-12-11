@@ -37,7 +37,7 @@ graph TD
 
 ## ✨ Core Features
 
-1. **Futuristic Glassmorphic Interface**: Custom dark-mode UI with vibrant gradient orbs, frosted glass containers (`backdrop-blur`), modern typography, and smooth micro-animations.
+1. **Responsive Dark/Light Glassmorphic Interface**: Custom dark & light theme UI (`next-themes`) with vibrant gradient orbs, frosted glass containers (`backdrop-blur`), mobile-friendly navigation, and smooth micro-animations.
 2. **Robust Text Extraction & Diagnostics**:
    - Primary: Fast text parsing via `pdfplumber`.
    - Validation: Detects unreadable/scanned image PDFs and provides descriptive guidance.
@@ -53,6 +53,8 @@ graph TD
    - Client-side document rendering with Letter-format PDF downloads.
 6. **Authentication & History Storage**:
    - Integrated with **Clerk Auth** and **Neon PostgreSQL** via **Prisma ORM** for persistent scan history.
+7. **Resilient Cold-Start Handling**:
+   - Silent backend pre-warming on page load with automatic retry and status feedback during Render cold starts, backed by a scheduled GitHub Actions keep-alive ping.
 
 ---
 
@@ -73,6 +75,7 @@ graph TD
 | **Frontend** | `@clerk/nextjs` | Authentication wrapper & user session token holder. |
 | | `html2canvas-pro` & `jspdf` | Client-side DOM-to-PDF export handler. |
 | | `react-dropzone` | Drag-and-drop file inputs handler with strict PDF constraints. |
+| | `next-themes` | Seamless dark and light mode theme management. |
 | | `lucide-react` | Modern SVG system icon set. |
 | **Backend** | `openai` SDK | Groq-compatible inference client. |
 | | `prisma-client-py` | Async ORM client interface with Neon PostgreSQL. |
@@ -92,6 +95,9 @@ graph TD
 ## 📁 Repository Structure
 
 ```text
+├── .github/
+│   └── workflows/
+│       └── keep-alive.yml   # Scheduled Render health ping (every 12 min)
 ├── backend/
 │   ├── app/
 │   │   ├── api/             # API routes and endpoints
@@ -190,6 +196,9 @@ Create a PostgreSQL database on [Neon.tech](https://neon.tech) and copy your con
    - `DATABASE_URL`: *(Your Neon DB connection string)*
    - `GROQ_API_KEY`: *(Your Groq API key)*
    - `GROQ_MODEL`: `openai/gpt-oss-120b`
+4. **Keep-Alive & Cold-Start Resilience**:
+   - [keep-alive.yml](.github/workflows/keep-alive.yml) pings the Render health endpoint (`GET /`) every 12 minutes to minimize free-tier spin-downs.
+   - The frontend also pre-warms the backend on load and automatically retries requests if Render is waking up.
 
 ### Frontend Deployment (Vercel)
 1. Import the repository into [Vercel](https://vercel.com).
