@@ -7,7 +7,7 @@ import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { HistorySidebar } from "@/components/resume/HistorySidebar";
 import { UploadCard } from "@/components/resume/UploadCard";
 import { ResultsDashboard } from "@/components/resume/ResultsDashboard";
-import { analyzeResume, rewriteBullet, fetchHistory } from "@/lib/api";
+import { analyzeResume, rewriteBullet, fetchHistory, wakeUpBackend } from "@/lib/api";
 import type { AnalysisResult, RewriteState, HistoryItem } from "@/types/resume";
 
 export default function Home() {
@@ -16,6 +16,7 @@ export default function Home() {
   const [file, setFile] = useState<File | null>(null);
   const [jobDescription, setJobDescription] = useState("");
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [isWakingUp, setIsWakingUp] = useState(false);
   const [results, setResults] = useState<AnalysisResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [rewrites, setRewrites] = useState<Record<number, RewriteState>>({});
@@ -23,6 +24,11 @@ export default function Home() {
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [showHistory, setShowHistory] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
+
+  // Silently wake up the Render backend as soon as a visitor opens the app
+  useEffect(() => {
+    wakeUpBackend();
+  }, []);
 
   useEffect(() => {
     if (userId) {
@@ -46,6 +52,7 @@ export default function Home() {
   const handleAnalyze = async () => {
     if (!file) return;
     setIsAnalyzing(true);
+    setIsWakingUp(false);
     setError(null);
     setRewrites({});
 
@@ -61,12 +68,13 @@ export default function Home() {
     }
 
     try {
-      const data = await analyzeResume(formData);
+      const data = await analyzeResume(formData, () => setIsWakingUp(true));
       setResults(data.analysis);
     } catch (err: any) {
       setError(err.message);
     } finally {
       setIsAnalyzing(false);
+      setIsWakingUp(false);
     }
   };
 
@@ -243,6 +251,7 @@ export default function Home() {
           onDrop={onDrop}
           onAnalyze={handleAnalyze}
           isAnalyzing={isAnalyzing}
+          analyzingLabel={isWakingUp ? "Waking up server..." : "Analyzing..."}
           error={error}
         />
 

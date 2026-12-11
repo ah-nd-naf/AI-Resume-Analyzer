@@ -17,6 +17,7 @@ type Props = {
   onDrop: (acceptedFiles: File[]) => void;
   onAnalyze: () => void;
   isAnalyzing: boolean;
+  analyzingLabel?: string;
   error: string | null;
 };
 
@@ -27,6 +28,7 @@ export function UploadCard({
   onDrop,
   onAnalyze,
   isAnalyzing,
+  analyzingLabel = "Analyzing...",
   error,
 }: Props) {
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
@@ -114,7 +116,7 @@ export function UploadCard({
               {isAnalyzing ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2.5 animate-spin" />
-                  Analyzing...
+                  {analyzingLabel}
                 </>
               ) : (
                 <>
